@@ -1,6 +1,6 @@
 <h1 align="center">Jyothiranand S.</h1>
 <p align="center"><strong>Full-stack software engineer</strong> · Pune, India</p>
-<p align="center">I build TypeScript APIs, PostgreSQL data models, and the Next.js apps that use them.</p>
+<p align="center">I build TypeScript and PostgreSQL backends for workflows people use every day.</p>
 <p align="center">
   <a href="https://www.jyothiranand.com/">Portfolio</a> ·
   <a href="https://www.jyothiranand.com/Jyothiranand-S-CV.pdf">Résumé</a> ·
@@ -9,23 +9,39 @@
 
 ## Featured projects
 
-### [PQERP](https://github.com/Spydero/PQERP) · Inventory and order management
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="50%"><a href="https://github.com/Spydero/PQERP">PQERP</a> · Inventory and order management</th>
+      <th align="left" width="50%"><a href="https://github.com/Spydero/atrium-crm">Atrium CRM</a> · Real estate brokerage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top">
+        <a href="https://github.com/Spydero/PQERP/tree/main/screenshots#36-partial-sales-shipment">
+          <img src="https://raw.githubusercontent.com/Spydero/PQERP/086e9213d4bf73e41bc9ff1339afb600cc307f2c/screenshots/36-partial-sales-shipment.png" width="400" alt="PQERP sales order showing three units shipped and two still reserved" />
+        </a><br />
+        Purchasing, stock, fulfilment, and finance in one workspace.<br />
+        <a href="https://github.com/Spydero/PQERP/tree/main/screenshots">Product walkthrough</a>
+      </td>
+      <td valign="top">
+        <a href="https://github.com/Spydero/atrium-crm/tree/main/design/screenshots#crm">
+          <img src="https://raw.githubusercontent.com/Spydero/atrium-crm/9e8d69533e847b387855e42bf544a06c6b894ac6/design/screenshots/current/06-listings.jpg" width="400" alt="Atrium CRM property inventory with listing cards and search filters" />
+        </a><br />
+        Listings, buyer enquiries, viewings, and client shortlists for brokers.<br />
+        <a href="https://github.com/Spydero/atrium-crm/tree/main/design/screenshots">Product walkthrough</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-An ERP that connects purchasing, warehouse stock, sales, returns, and finance.
+**Shared stack** · TypeScript, Node.js, Next.js, Express, Prisma, PostgreSQL
 
-- Built stock reservations, partial shipments, and reports that trace stock movements and FIFO or moving-average valuation to their source transactions.
-- Built signed WooCommerce order intake that produces one sales draft across duplicate deliveries and can recover missed orders. Verified the flow with a local WooCommerce store.
+### Inside the projects
 
-[Product walkthrough](https://github.com/Spydero/PQERP/tree/main/screenshots) · [Integration tests and verification](https://github.com/Spydero/PQERP/blob/main/docs/m7-acceptance.md)
-
-### [Atrium CRM](https://github.com/Spydero/atrium-crm) · Real estate brokerage workspace
-
-An invite-only CRM for managing listings, buyer enquiries, and property viewings.
-
-- Built a lead pipeline with transactional duplicate merges that preserve notes, source history, and calendar events.
-- Built client-facing property shortlists, PIN-protected chat, and a separate console for provisioning brokerages.
-
-[Screenshot gallery](https://github.com/Spydero/atrium-crm/tree/main/design/screenshots) · [Product workflows](https://github.com/Spydero/atrium-crm/blob/main/docs/WORKFLOWS.md)
+- **PQERP · One sales draft per source order.** Signed WooCommerce deliveries can be retried and missed orders recovered without duplicating drafts. Confirmed orders can reserve stock and ship in parts. Finance can trace FIFO and moving-average valuations to their source transactions. [Commerce integration tests](https://github.com/Spydero/PQERP/blob/main/tests/commerce.integration.ts) · [Local recovery rehearsal](https://github.com/Spydero/PQERP/blob/main/docs/m8-acceptance.md#timed-load-and-recovery)
+- **Atrium CRM · One lead record with its history intact.** A transactional merge keeps the selected lead and moves source events, notes, activity, and viewings to it. Brokers can then share a shortlist or start a PIN-protected chat. [Lead merge tests](https://github.com/Spydero/atrium-crm/blob/main/api/tests/leads-bulk-merge.test.ts#L299) · [Client shortlist preview](https://github.com/Spydero/atrium-crm/blob/main/design/screenshots/current/10-client-shortlist.jpg)
 
 ## Experience
 
@@ -33,7 +49,5 @@ An invite-only CRM for managing listings, buyer enquiries, and property viewings
 
 - Built shipment operations and tracking features for a freight logistics SaaS with Next.js, Express, Prisma, and PostgreSQL.
 - Worked on React and Next.js interfaces and NestJS services for a healthcare SaaS, including LLM integrations.
-
-**Core stack** · TypeScript · Node.js · Express · NestJS · PostgreSQL · Prisma · Next.js · Docker
 
 Open to full-time backend and full-stack roles.
